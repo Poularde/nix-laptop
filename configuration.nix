@@ -146,12 +146,16 @@
     fwupd
     bibata-cursors
     bazecor
+    libva-utils #Shadow PC
   ];
 
   # Hardware drivers
   hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [
+      vaapiIntel #Shadow PC
+      vaapiVdpau #Shadow PC
+      libvdpau-va-gl #Shadow PC
       intel-media-driver
     ];
   };
@@ -173,6 +177,20 @@
   programs.appimage = {
     enable = true;
     binfmt = true;
+  };
+
+  # Shadow PC
+  imports = [
+    (fetchGit { url = "https://github.com/cornerman/shadow-nix"; ref = "main"; } + "/import/system.nix")
+  ];
+  programs.shadow-client = {
+    # Enabled by default when using import
+    # enable = true;
+    channel = "prod";
+  };
+  # Hardware hybrid decoding
+  nixpkgs.config.packageOverrides = pkgs: {
+    vaapiIntel = pkgs.vaapiIntel.override { enableHybridCodec = true; };
   };
 
   # Some programs need SUID wrappers, can be configured further or are
