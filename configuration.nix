@@ -155,7 +155,7 @@
     enable = true;
     extraPackages = with pkgs; [
       intel-vaapi-driver #Shadow PC
-      vaapiVdpau #Shadow PC
+      libva-vdpau-driver #Shadow PC
       libvdpau-va-gl #Shadow PC
       intel-media-driver
     ];
