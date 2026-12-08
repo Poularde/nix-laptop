@@ -9,7 +9,6 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       <nixos-hardware/framework/12-inch/13th-gen-intel>
-      (fetchGit { url = "https://github.com/anthonyroussel/shadow-nix"; ref = "main"; } + "/import/system.nix") #Shadow PC
     ];
 
   # Framework tablet mode
@@ -178,13 +177,6 @@
   programs.appimage = {
     enable = true;
     binfmt = true;
-  };
-
-  # Shadow PC
-  programs.shadow-client = {
-    # Enabled by default when using import
-    # enable = true;
-    channel = "prod";
   };
 
   # Hardware hybrid decoding for Shadow PC
