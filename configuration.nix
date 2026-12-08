@@ -9,7 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       <nixos-hardware/framework/12-inch/13th-gen-intel>
-      (fetchGit { url = "https://github.com/cornerman/shadow-nix"; ref = "master"; } + "/import/system.nix") #Shadow PC
+      (fetchGit { url = "https://github.com/anthonyroussel/shadow-nix"; ref = "main"; } + "/import/system.nix") #Shadow PC
     ];
 
   # Framework tablet mode
