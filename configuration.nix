@@ -153,7 +153,7 @@
   hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [
-      intel-vaapi-driver #Shadow PC
+      #intel-vaapi-driver #Shadow PC
       intel-media-driver
     ];
   };
