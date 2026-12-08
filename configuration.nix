@@ -154,7 +154,7 @@
   hardware.graphics = {
     enable = true;
     extraPackages = with pkgs; [
-      vaapiIntel #Shadow PC
+      intel-vaapi-driver #Shadow PC
       vaapiVdpau #Shadow PC
       libvdpau-va-gl #Shadow PC
       intel-media-driver
@@ -189,7 +189,7 @@
 
   # Hardware hybrid decoding for Shadow PC
   nixpkgs.config.packageOverrides = pkgs: {
-    vaapiIntel = pkgs.vaapiIntel.override { enableHybridCodec = true; };
+    intel-vaapi-driver = pkgs.intel-vaapi-driver.override { enableHybridCodec = true; };
   };
 
   # Some programs need SUID wrappers, can be configured further or are
